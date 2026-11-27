@@ -1,0 +1,8 @@
+Nonempty faces: 19828
+Critical cells (dimension, count): [(0, 1), (4, 1), (6, 10)]
+Faces in topological ordering of the directed matching: 19828
+Eight-vertex minimal nonfaces: 10
+Rank of embedded boundary-sphere cycles modulo two: 10
+Selected support masks: [255, 3855, 13107, 21845, 38505, 27030, 43690, 52428, 61680, 65280]
+Integral determinant: -1
+Rows: [[1, 0, 0, 0, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 0, 0, 0, 1, 0], [1, 0, 0, 0, 0, 0, 0, 0, 0, 1], [0, 1, 1, 1, 1, 1, 1, 1, 1, 1]]

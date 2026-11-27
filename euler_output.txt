@@ -1,0 +1,4 @@
+3 220 chi~ 3 formula -b3+b4 3 (0, 3)
+4 3944 chi~ 23 formula -b3+b4 23 (1, 24)
+5 54416 chi~ 111 formula -b3+b4 111 (9, 120)
+6 626000 chi~ 431 formula -b3+b4 431 (49, 480)

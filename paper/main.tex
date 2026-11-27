@@ -1,0 +1,474 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\Q}{Q}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Hred}{\widetilde{H}}
+\newcommand{\cl}[2]{N_{#1}[#2]}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[A duality between two scales of \v{C}ech complexes of cubes]{A duality between two scales of \v{C}ech
+complexes of hypercube graphs}
+\author{Yitzchak Shmalo}
+\date{26 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{55U10, 05E45, 55P10, 05C69}
+\keywords{\v{C}ech complex, hypercube graph, independence complex, combinatorial Alexander duality, wedge of spheres}
+
+\begin{abstract}
+Let $\N(\Q_n,r)$ be the \v{C}ech complex of the hypercube graph $\Q_n$ at integer scale $r$. We prove that for
+$m\ge3$ the reduced homology of $\N(\Q_m,2m-3)$ in degree $q$ is isomorphic to the reduced cohomology of
+$\N(\Q_{m-1},2m-6)$ in degree $2^m-q-4$. Combined with known free summands at odd scales, this gives nonzero homology
+of $\N(\Q_n,2k)$ in degree $2^k-2$ for every $k\ge4$ and $n\ge k+2$, a degree outside the set proposed by Adams,
+Shukla and Singh for even scales. We also determine $\N(\Q_4,4)$ up to homotopy and the integral homology of
+$\N(\Q_5,7)$, and we show that $\N(\Q_n,3)$ is homotopy equivalent to a wedge of three- and four-dimensional spheres
+for every $n\ge3$, with explicit multiplicities.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a connected graph $G$ and a real $r\ge0$, the \v{C}ech complex $\N(G,r)$ is the nerve of the closed balls of
+radius $r/2$ about the vertices of $G$ in its geodesic realization. Adams, Shukla and Singh \cite{ASS} studied these
+complexes for the hypercube graph $\Q_n$ on $\F_2^n$, and Section~7 of \cite{ASS} lists open questions about them. Two
+concern us. Question~7.1 asks whether $\N(\Q_n,r)$ is always homotopy equivalent to a wedge of spheres. Question~7.2
+asks, for $r=2k$ and $n\ge k+1$, whether $\Hred_i(\N(\Q_n,r))\ne0$ if and only if $i\in\{r,\,2(2^k-1)\}$, and, for
+$r=2k+1$ and $n\ge k+2$, whether $\Hred_i(\N(\Q_n,r))\ne0$ if and only if $i\in\{r,\,3\cdot2^k-2\}$. The odd half of
+Question~7.2 has a negative answer at every odd scale $r\ge11$ \cite{Sh2}. Here we treat the even half, through a
+duality between the scales $2m-3$ and $2m-6$.
+
+Throughout, $\Hred_*$ and $\Hred^*$ are reduced simplicial homology and cohomology with integer coefficients.
+
+\begin{theorem}\label{thm:duality}
+Let $m\ge3$ and $N=2^m$. For every integer $q$,
+\[
+\Hred_q\bigl(\N(\Q_m,2m-3)\bigr)\;\cong\;\Hred^{\,N-q-4}\bigl(\N(\Q_{m-1},2m-6)\bigr).
+\]
+\end{theorem}
+
+The proof identifies $\N(\Q_m,2m-3)$ as the combinatorial Alexander dual of the independence complex of $\Q_m$, and
+the independence complex as a suspension of $\N(\Q_{m-1},2m-6)$, a case of a theorem of Nagel and Reiner in the form
+given by Matsushita~\cite[Theorem~3.1]{Ma}. Feeding in the free summands of \cite{Sh2} at the
+odd scale gives the following.
+
+\begin{corollary}\label{cor:even}
+Let $k\ge1$, $n\ge k+2$ and $2\le h\le\lfloor\log_2(k+4)\rfloor$. Then $\Hred_{d}(\N(\Q_n,2k))$ with $d=2^{k+3-h}-2$
+contains a free direct summand of rank at least $2^h-1$. For $h\ge3$ the degree $d$ is different from $2k$ and from
+$2(2^k-1)$. In particular, for every $k\ge4$ and $n\ge k+2$, $\Hred_{2^k-2}(\N(\Q_n,2k))\ne0$, and the answer to the
+``only if'' part of the even case of Question~7.2 is negative at every even scale $r\ge8$ and every $n\ge k+2$.
+\end{corollary}
+
+For $h=2$ the degree is $2(2^k-1)$, the second degree in Question~7.2. The case $n=k+1$ of the even half is not
+covered by Corollary~\ref{cor:even}.
+
+The smallest instances of Theorem~\ref{thm:duality} are $m=3,4,5$. At $m=3$ the complex $\N(\Q_2,0)$ is four points,
+and the theorem gives $\Hred_4(\N(\Q_3,3))\cong\Z^3$. At $m=4$, $\N(\Q_3,2)\simeq\bigvee_7S^2$ \cite[Theorem~4.1]{ASS},
+and the theorem gives $\Hred_{10}(\N(\Q_4,5))\cong\Z^7$. Both agree with the computations in \cite{ASS} and \cite{CT}.
+At $m=5$ we determine the smaller complex.
+
+\begin{proposition}\label{prop:q44}
+$\N(\Q_4,4)\simeq S^4\vee\bigvee_{10}S^6$.
+\end{proposition}
+
+\begin{corollary}\label{cor:q57}
+$\Hred_{22}(\N(\Q_5,7))\cong\Z^{10}$, $\Hred_{24}(\N(\Q_5,7))\cong\Z$, and all other reduced homology groups of
+$\N(\Q_5,7)$ vanish.
+\end{corollary}
+
+The complex $\N(\Q_m,2m-3)$ is the complex $\Theta(\mathrm{Cube}(m,1))$ of Conant and Thistlethwaite \cite{CT}, as
+noted in \cite{ASS}. Conant and Thistlethwaite computed the rational homology of $\Theta(\mathrm{Cube}(5,1))$, with
+$\mathbb{Q}^{10}$ in degree $22$ and $\mathbb{Q}$ in degree $24$ \cite[Theorem~5]{CT}; Corollary~\ref{cor:q57} gives
+the integral groups. Conant and Thistlethwaite conjectured that $\Theta(\mathrm{Cube}(n,k))$ is not homotopy
+equivalent to a wedge of spheres of one dimension for $0<k<n-2$ and $n$ large, the nonzero homology spanning an
+increasing range of degrees \cite[Conjecture~2]{CT}. For $k=1$ this follows from \cite{Sh2}; see
+Remark~\ref{rem:ct}.
+
+At scale three we answer Question~7.1 for every $n$: $\N(\Q_n,3)$ is homotopy equivalent to a wedge of $3$- and
+$4$-spheres, with the numbers of spheres given in Theorem~\ref{thm:three}. Adams, Shukla and Singh showed that for $n\ge4$ the reduced
+homology of $\N(\Q_n,3)$ is nonzero exactly in degrees $3$ and $4$ \cite[Theorem~5.13]{ASS}.
+
+\begin{theorem}\label{thm:three}
+For $n\ge3$,
+\[
+\N(\Q_n,3)\;\simeq\;\bigvee_{\beta_3}S^3\;\vee\;\bigvee_{\beta_4}S^4,\qquad
+\beta_3=1-\sum_{j=0}^{3}(-1)^j2^{n-j}\binom{n}{j},\qquad \beta_4=3\cdot2^{n-3}\binom{n}{3}.
+\]
+More precisely, $\N(\Q_n,3)$ is homotopy equivalent to the wedge of the cubical three-skeleton of $[0,1]^n$ with three
+copies of $S^4$ for each three-dimensional face of the cube.
+\end{theorem}
+
+For $n=3,4,5,6$ the pairs $(\beta_3,\beta_4)$ are $(0,3)$, $(1,24)$, $(9,120)$ and $(49,480)$; the first three agree
+with \cite[Table~1]{ASS}. For $n\le2$ the complex $\N(\Q_n,3)$ is a simplex. The lower bound $\beta_4$ for the rank of
+$\Hred_4(\N(\Q_n,3))$ is proved in \cite{FC}, where the three-faces carry independent split copies of
+$\Hred_*(\N(\Q_3,3))$.
+
+Nukala \cite[Chapter~5]{Nu} computes \v{C}ech complexes at scale three on unions of consecutive layers of $\Q_n$. On
+the set of words of weight at most three, with balls centred at those words, the complex is a wedge of $3\binom{n}{3}$ copies of $S^4$ \cite[Theorem~5.2]{Nu}; for
+$n=3$ these are all the words, and the complex is $\N(\Q_3,3)$. Question~6.4 of \cite{Nu} asks in which degrees and at
+which scales the reduced homology of $\N(\Q_n,r)$ is nonzero. At $r=3$ and $n\ge4$ the degrees are those of
+\cite[Theorem~5.13]{ASS}, and Theorem~\ref{thm:three} gives the homotopy type.
+
+\section{Preliminaries}
+
+For a vertex $v$ of $\Q_n$ and an integer $k\ge0$ let $\cl{k}{v}$ be the closed ball of radius $k$ about $v$ in the
+Hamming metric $d$. We use the following description of the \v{C}ech complex.
+
+\begin{lemma}[{\cite[Lemma~2.2]{ASS}}]\label{lem:generators}
+The simplices of $\N(\Q_n,2k)$ are the subsets of the balls $\cl{k}{v}$, $v\in\F_2^n$. For $n\ge1$ the simplices of
+$\N(\Q_n,2k+1)$ are the subsets of the sets $\cl{k}{u}\cup\cl{k}{w}$, $uw$ an edge of $\Q_n$.
+\end{lemma}
+
+\begin{lemma}[{compare \cite[Lemma~2.1]{Sh2} and, for $r=3$, \cite[Lemma~5.7]{ASS}}]\label{lem:lipschitz}
+Let $n,n'\ge1$ and let $\varphi\colon\F_2^{n}\to\F_2^{n'}$ satisfy $d(\varphi x,\varphi y)\le d(x,y)$. Then $\varphi$
+is a simplicial map $\N(\Q_{n},r)\to\N(\Q_{n'},r)$ for every integer $r\ge0$. In particular, for $n\ge n'$ the complex
+$\N(\Q_{n'},r)$ is a retract of $\N(\Q_n,r)$, and $\Hred_*(\N(\Q_{n'},r))$ is a direct summand of
+$\Hred_*(\N(\Q_n,r))$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:generators}, $\varphi$ carries $\cl{k}{v}$ into $\cl{k}{\varphi v}$, and $\cl{k}{u}\cup\cl{k}{w}$
+into $\cl{k}{\varphi u}\cup\cl{k}{\varphi w}$, where $\varphi u\varphi w$ is an edge or $\varphi u=\varphi w$; in the
+second case $\cl{k}{\varphi u}$ lies in $\cl{k}{\varphi u}\cup\cl{k}{z}$ for any neighbour $z$ of $\varphi u$. For the
+retraction take the inclusion $\iota$ that appends $n-n'$ zero coordinates and the projection $\pi$ that deletes them;
+both are $1$-Lipschitz and $\pi\iota$ is the identity.
+\end{proof}
+
+We use combinatorial Alexander duality in the following form. For a simplicial complex $K$ whose vertices lie in a
+set $V$ of size $N$, with $K$ not the full simplex on $V$, the Alexander dual is
+$K^{\vee}=\{\sigma\subseteq V:\ V\setminus\sigma\notin K\}$, and
+\begin{equation}\label{eq:alexander}
+\Hred_i(K)\cong\Hred^{\,N-i-3}(K^{\vee})\qquad\text{for all }i
+\end{equation}
+\cite{BT}. Since $(K^{\vee})^{\vee}=K$, the roles of $K$ and $K^{\vee}$ may be exchanged.
+
+Finally we recall the free summands at odd scales.
+
+\begin{theorem}[{\cite[Theorem~1.2]{Sh2}}]\label{thm:rank}
+Let $m\ge3$, $N=2^m$ and $2\le h\le\lfloor\log_2(m+1)\rfloor$. For every $n\ge m$, the group
+$\Hred_{q}(\N(\Q_n,2m-3))$ with $q=N-N/2^h-2$ contains a free direct summand of rank at least $2^h-1$.
+\end{theorem}
+
+\section{The duality}
+
+Fix $m\ge3$, put $N=2^m$, $V=\F_2^m$, $X=\N(\Q_m,2m-3)$ and $Y=\N(\Q_{m-1},2m-6)$. Let $I=\Ind(\Q_m)$ be the
+independence complex of $\Q_m$, whose faces are the sets of pairwise nonadjacent vertices.
+
+\begin{lemma}\label{lem:dual}
+$X=I^{\vee}$, taken with respect to $V$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:generators} with $k=m-2$, the faces of $X$ are the subsets of $\cl{m-2}{u}\cup\cl{m-2}{w}$ for
+edges $uw$. A vertex $z$ lies outside this union exactly when $d(z,u)\ge m-1$ and $d(z,w)\ge m-1$; the two distances
+differ by one, so $z$ is one of $\overline{u},\overline{w}$, the antipodes of $u$ and $w$. Thus the maximal faces of
+$X$ are the complements of the edges $\overline{u}\,\overline{w}$, and $\sigma$ is a face of $X$ exactly when $V\setminus\sigma$ contains an
+edge, that is, when $V\setminus\sigma\notin I$.
+\end{proof}
+
+\begin{lemma}\label{lem:suspension}
+$I\simeq\Sigma Y$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ and $R$ be the sets of words of even and odd weight. Each is independent, since $\Q_m$ is bipartite with
+these parts. Let $\Delta_L$ be the full simplex on $L$, a subcomplex of $I$, and for $r\in R$ let $\operatorname{st}(r)$
+be the closed star of $r$ in $I$. Put $U=\bigcup_{r\in R}\operatorname{st}(r)$. A face of $I$ either lies in $L$ or
+contains a vertex of $R$, so $I=\Delta_L\cup U$.
+
+The complex $U$ is contractible. For $r_1,\dots,r_j\in R$ the set $\{r_1,\dots,r_j\}$ is a face of $I$, and since
+independence is a condition on pairs, a face $\tau$ with $\tau\cup\{r_i\}\in I$ for each $i$ satisfies
+$\tau\cup\{r_1,\dots,r_j\}\in I$. Hence $\operatorname{st}(r_1)\cap\dots\cap\operatorname{st}(r_j)$ is the closed star
+of the face $\{r_1,\dots,r_j\}$, a cone. The nerve of the cover of $U$ by the stars is a simplex, and $U$ is
+contractible by the nerve theorem \cite[Theorem~10.6]{Bj}.
+
+A face $\sigma\subseteq L$ lies in $U$ exactly when $\sigma$ contains no neighbour of some $r\in R$. Let
+$p\colon\F_2^m\to\F_2^{m-1}$ delete the last coordinate; it restricts to bijections $L\to\F_2^{m-1}$ and
+$R\to\F_2^{m-1}$. For $x\in L$ and $r\in R$ the distance $d(x,r)$ is odd and
+$d(px,pr)=d(x,r)-[x_m\ne r_m]$, so $x$ and $r$ are adjacent if and only if $d(px,pr)\le1$. Therefore $\sigma\subseteq L$
+contains no neighbour of $r$ if and only if every word of $p(\sigma)$ is at distance at least $2$ from $pr$, that is,
+lies in the ball $\cl{m-3}{\overline{pr}}$ about the antipode of $pr$ in $\F_2^{m-1}$. As $r$ runs over $R$ these
+antipodes run over $\F_2^{m-1}$. By Lemma~\ref{lem:generators}, $p$ maps $\Delta_L\cap U$ isomorphically onto $Y$.
+
+Put $A=\Delta_L\cap U$, which is nonempty. Since $\Delta_L$ is a contractible subcomplex,
+$I\simeq I/\Delta_L=U/A$. In $U\cup CA$ the cone $CA$ and the subcomplex $U$ are contractible, so
+$U/A\simeq U\cup CA\simeq(U\cup CA)/U=\Sigma A$. Each of these three equivalences is \cite[Proposition~0.17]{Ha}.
+Hence $I\simeq\Sigma Y$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:suspension} is a case of a theorem of Matsushita~\cite[Theorem~3.1]{Ma}. Let $H$ be the bipartite
+graph on $X\sqcup Y$ in which $x$ and $y$ are adjacent exactly when $x\notin\varphi(y)$. The theorem says that the
+independence complex of $H$ is homotopy equivalent to the suspension of the complex on $X$ generated by the sets
+$\varphi(y)$. The lemma is the case $X=L$, $Y=R$, with $\varphi(r)$ the set of words of $L$ not adjacent to $r$.
+Matsushita's proof is a modification of the proof of Nagel and
+Reiner~\cite[Proposition~6.2]{NR}. The complex $U$ above is the star cluster of the simplex $R$ of $I$, which is
+contractible by Barmak~\cite[Lemma~3.2]{Ba}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:duality}]
+By Lemma~\ref{lem:dual} and \eqref{eq:alexander} applied to $K=X=I^{\vee}$, $\Hred_q(X)=\Hred_q(I^{\vee})\cong
+\Hred^{\,N-q-3}(I)$. By Lemma~\ref{lem:suspension}, $\Hred^{\,N-q-3}(I)\cong\Hred^{\,N-q-4}(Y)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:even}]
+Put $m=k+3$, so that $\N(\Q_{m-1},2m-6)=\N(\Q_{k+2},2k)$ and $\lfloor\log_2(m+1)\rfloor=\lfloor\log_2(k+4)\rfloor$. By
+Theorem~\ref{thm:rank} with $n=m$, the group $\Hred_q(\N(\Q_m,2m-3))$ with $q=N-N/2^h-2$ has rank at least $2^h-1$. By
+Theorem~\ref{thm:duality}, so does $\Hred^{\,d}(\N(\Q_{k+2},2k))$ with $d=N-q-4=2^{k+3-h}-2$. By the universal
+coefficient theorem the rank of $\Hred^{\,d}$ equals the rank of $\Hred_d$, and the free part of a finitely generated
+abelian group is a direct summand. This gives the summand for $n=k+2$, and Lemma~\ref{lem:lipschitz} carries it to every
+$n\ge k+2$.
+
+For $h\ge3$ we have $d\le2^k-2<2(2^k-1)$. If $d=2k$, then $2^{k+2-h}=k+1$, so $k=2^j-1$ with $j=k+2-h$ and
+$h=2^j+1-j$; but $h\le\lfloor\log_2(2^j+3)\rfloor=j$ for $j\ge2$, and $2^j+1-j>j$, a contradiction (and $j\le1$ gives
+$k\le1$, where no $h\ge3$ is available). For $k\ge4$ the value $h=3$ is available and $d=2^k-2$.
+\end{proof}
+
+\begin{remark}\label{rem:ct}
+By the identification $\N(\Q_n,2n-3)=\Theta(\mathrm{Cube}(n,1))$, Theorem~\ref{thm:rank} with $m=n$ gives nonzero homology of $\Theta(\mathrm{Cube}(n,1))$ in the degrees $2^n-2^{n-h}-2$ for
+$2\le h\le\lfloor\log_2(n+1)\rfloor$. For $n\ge7$ there are at least two such degrees, so the complex is not homotopy
+equivalent to a wedge of spheres of one dimension, and the distance between the extreme degrees is at least
+$2^{n-2}-2^{n-\lfloor\log_2(n+1)\rfloor}$, which is unbounded. This is the case $k=1$ of \cite[Conjecture~2]{CT} for
+$n\ge7$.
+\end{remark}
+
+\section{The cube of dimension four at scale four}
+
+\begin{proof}[Proof of Proposition~\ref{prop:q44}]
+Let $Z=\N(\Q_4,4)$. Its maximal faces are the sixteen balls $\cl{2}{c}$, each of size $11$. A vertex $x$ lies outside
+$\cl{2}{c}$ for exactly the five centres $c$ at distance at least $3$ from $x$, so three vertices lie outside at most
+fifteen of the sixteen balls. Hence $Z$ contains the full two-skeleton of the simplex on $\F_2^4$ and is simply
+connected.
+
+Order $\F_2^4$ as $0,\dots,15$ by binary expansion. A computer enumeration of the $19{,}828$ nonempty faces of $Z$,
+with the acyclic matching that pairs each still unmatched face $\sigma$ with $\sigma\cup\{v\}$ for $v=0,1,\dots,15$ in
+turn, leaves exactly one critical vertex, one critical $4$-face and ten critical $6$-faces; acyclicity is checked by a
+topological sort of the modified Hasse diagram. By discrete Morse theory \cite{Fo} $Z$ is homotopy equivalent to a CW
+complex with one $0$-cell, one $4$-cell and ten $6$-cells. Its cellular boundary maps vanish, so
+$\Hred_4(Z)\cong\Z$, $\Hred_6(Z)\cong\Z^{10}$, and all other reduced groups vanish, in agreement with
+\cite[Table~1]{ASS}. Being simply connected with $\Hred_i(Z)=0$ for $i\le3$, $Z$ is $3$-connected by the Hurewicz
+theorem, and a map $S^4\to Z$ represents a generator of $\Hred_4(Z)$.
+
+There are exactly ten $8$-element subsets of $\F_2^4$ that are not faces of $Z$ while all their $7$-element subsets
+are; the boundary of the simplex on each is an embedded $6$-sphere $S_i\subseteq Z$. The same matching yields ten
+integral $6$-cochains $c_1,\dots,c_{10}$ on $Z$; the computation checks directly that each $c_j$ vanishes on the
+boundary of every $7$-face of $Z$, so each is a cocycle, and that the $10\times10$ matrix $\bigl(c_j[S_i]\bigr)$ has
+determinant $-1$. Let $s\colon\Z^{10}\to\Hred_6(Z)$ send the basis to the classes $[S_i]$ and
+$c\colon\Hred_6(Z)\to\Z^{10}$ evaluate the cocycles. Then $cs$ is invertible, so $c$ is onto; as
+$\Hred_6(Z)\cong\Z^{10}$, $c$ is an isomorphism, and then so is $s$. The map
+$S^4\vee\bigvee_{i=1}^{10}S^6\to Z$ given by the sphere above and the $S_i$ is therefore an isomorphism on integral
+homology between simply connected CW complexes, hence a homotopy equivalence by Whitehead's theorem.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:q57}]
+Apply Theorem~\ref{thm:duality} with $m=5$, $N=32$ and $Y=\N(\Q_4,4)$. By Proposition~\ref{prop:q44}, $\Hred^{\,j}(Y)$ is
+$\Z$ for $j=4$, $\Z^{10}$ for $j=6$, and $0$ otherwise; the universal coefficient theorem has no $\operatorname{Ext}$
+terms because $\Hred_*(Y)$ is free. The degrees $q=32-j-4$ are $24$ and $22$.
+\end{proof}
+
+\section{Scale three}
+
+Throughout this section $n\ge3$ and $X=\N(\Q_n,3)$. For a set $\sigma\subseteq\F_2^n$ let $\supp\sigma$ be the set of
+coordinates in which the words of $\sigma$ do not all agree. For an edge $e=\{v,v+e_i\}$ let
+\[
+G_e=\cl{1}{v}\cup\cl{1}{v+e_i}=\bigl\{x:\ |\{l\ne i:\ x_l\ne v_l\}|\le1\bigr\}.
+\]
+By Lemma~\ref{lem:generators} the maximal faces of $X$ are among the full simplices $\Delta(G_e)$.
+
+\subsection*{Reduction to three-faces}
+
+A coordinate face of the cube is a set of words that agree with a fixed word outside a set $S$ of coordinates; its
+dimension is $|S|$. Let $L$ be the subcomplex of faces $\sigma$ of $X$ with $|\supp\sigma|\le3$, equivalently the
+union of the induced subcomplexes $X[F]$ over the three-dimensional faces $F$. For a face $F$ of any dimension, the
+projection $\pi_F$ that resets the coordinates outside $S$ to their values on $F$ is $1$-Lipschitz and fixes $F$, so by
+Lemma~\ref{lem:lipschitz} $X[F]$ is the \v{C}ech complex at scale $3$ of the face $F$, which we write $\N(F,3)$.
+
+\begin{lemma}\label{lem:L}
+$L\simeq X$.
+\end{lemma}
+
+\begin{proof}
+Cover $X$ by the simplices $\Delta(G_e)$ and $L$ by the subcomplexes $L_e=\Delta(G_e)\cap L$. For a set $E$ of edges put
+$G_E=\bigcap_{e\in E}G_e$. Every nonempty intersection of the first cover is the simplex $\Delta(G_E)$, and the
+corresponding intersection of the second cover is $\Delta(G_E)\cap L$, nonempty exactly when $G_E\ne\emptyset$ because
+every vertex lies in $L$. So the two covers have the same nerve, and by the nerve theorem \cite[Theorem~10.6]{Bj} it
+suffices to show that $\Delta(G_E)\cap L$ is contractible whenever $G_E\ne\emptyset$. There are three cases.
+
+\emph{(a) $E$ contains two disjoint edges $e,f$.} We show $|\supp(G_e\cap G_f)|\le3$; then $\Delta(G_E)\subseteq L$
+and the intersection is a simplex. Suppose first that $e=\{v,v+e_i\}$ and $f=\{w,w+e_i\}$ are parallel, with
+$v_i=w_i$, and let $D$ be the set of coordinates in which $v$ and $w$ differ, so $D\ne\emptyset$ and $i\notin D$. For
+$x\in G_e\cap G_f$ write $a=|\{l\ne i:x_l\ne v_l\}|$ and $b=|\{l\ne i:x_l\ne w_l\}|$; then $a,b\le1$ and
+$a+b\ge|D|+2c$, where $c$ is the number of coordinates $l\notin D\cup\{i\}$ with $x_l\ne v_l$. Hence $|D|\le2$ and
+$c=0$, so $\supp(G_e\cap G_f)\subseteq D\cup\{i\}$, of size at most $3$.
+
+Suppose now that $e=\{v,v+e_i\}$ and $f=\{w,w+e_j\}$ with $i\ne j$. Let $T$ be the set of coordinates $l\notin\{i,j\}$
+with $v_l\ne w_l$ and $t=|T|$. If $t=0$, the edges lie in the square of $v$ in the coordinates $i,j$, and the edge
+$f$ in direction $j$ meets the edge $e$ in direction $i$; so $t\ge1$. For $x\in G_e\cap G_f$ let $A$ and $B$ be the
+sets of coordinates $l\notin\{i,j\}$ with $x_l\ne v_l$ and with $x_l\ne w_l$. Then
+\[
+|A|+[x_j\ne v_j]\le1,\qquad |B|+[x_i\ne w_i]\le1,
+\]
+and the symmetric difference of $A$ and $B$ is $T$, so $|A|+|B|=t+2|A\cap B|$. Since $t\ge1$ this forces
+$A\cap B=\emptyset$ and $t\le2$: every $x\in G_e\cap G_f$ agrees with $v$ outside $T\cup\{i,j\}$. If $t=1$ the support
+lies in $T\cup\{i,j\}$, of size $3$. If $t=2$ then $|A|=|B|=1$, which forces $x_j=v_j$ and $x_i=w_i$, and the support
+lies in $T$. (For $t\ge3$ the intersection is empty.)
+
+\emph{(b) $E$ has at least two edges and they are pairwise incident.} Three pairwise incident edges without a common
+vertex would form a triangle, which $\Q_n$ does not contain; so all edges of $E$ contain a vertex $c$. Translate so
+that $c=0$; the edges are $\{0,e_l\}$ for $l$ in a set $S$ with $|S|\ge2$, and $G_{\{0,e_l\}}$ consists of $\cl{1}{0}$
+and the words $e_l+e_{l'}$. Hence $G_E=\cl{1}{0}\cup\{e_a+e_b\}$ if $S=\{a,b\}$, and $G_E=\cl{1}{0}$ if $|S|\ge3$. We
+claim that $\Delta(G_E)\cap L$ is a cone with apex $0$. Let $\sigma$ be a face of it. If some coordinate is $1$ on every
+word of $\sigma$, then $\sigma$ is contained in $\{e_a,e_a+e_b\}$ or $\{e_b,e_a+e_b\}$ or is a single unit vector, and
+$\sigma\cup\{0\}$ has support of size at most $2$. Otherwise every coordinate constant on $\sigma$ is $0$ there, and
+$\supp(\sigma\cup\{0\})=\supp\sigma$. In both cases $\sigma\cup\{0\}\in L$.
+
+\emph{(c) $E=\{e\}$.} Translate so that $e=\{0,e_i\}$, and write the words of $G_e$ as $b e_i+s$ with
+$b\in\{0,1\}$ and $s\in\{0\}\cup\{e_l:l\ne i\}$. The map $\psi(be_i+s)=be_i$ sends faces of $L_e$ to faces of the edge
+$e$. For a face $\sigma$ of $L_e$, the set $\sigma\cup\psi(\sigma)$ lies in $G_e$; the words of $\psi(\sigma)$ have
+the same $i$-th coordinates as those of $\sigma$ and are $0$ elsewhere. If some coordinate $l\ne i$ is $1$ on all of
+$\sigma$, then $\sigma\subseteq\{e_l,e_i+e_l\}$ and $\supp(\sigma\cup\psi\sigma)\subseteq\{i,l\}$; otherwise
+$\supp(\sigma\cup\psi\sigma)=\supp\sigma$. So $\sigma\cup\psi(\sigma)\in L_e$, the simplicial map $\psi$ is contiguous
+to the identity of $L_e$. As $\psi$ factors through the simplex $\Delta(e)\subseteq L_e$, the identity of $L_e$ is
+nullhomotopic, and $L_e$ is contractible.
+\end{proof}
+
+\subsection*{The two-dimensional part}
+
+Let $B\subseteq L$ be the union of the subcomplexes $X[P]$ over the coordinate faces $P$ of dimension at most $2$. For
+a square $P$ (a face of dimension two) $X[P]$ is the full simplex $\Delta(P)$ on its four vertices, and for an edge or
+a vertex it is the full simplex on that set; so $B=\bigcup_P\Delta(P)$ over the squares. Two different squares share
+at most an edge, and a pair of opposite vertices of a square $P$ lies in no other face of dimension at most two. For
+each three-face $F$ put $B_F=B\cap\N(F,3)$, the union of the six simplices $\Delta(P)$ for the squares $P$ of $F$.
+
+In each square $P=\{a,b,c,d\}$, with $ac$ and $bd$ its diagonals, the tetrahedron $\Delta(P)$ collapses onto the two
+triangles $abc$, $acd$: remove the tetrahedron through its free face $abd$, then the triangle $bcd$ through the free
+edge $bd$. The faces removed contain a diagonal of $P$, so they belong to no other $\Delta(P')$, and the collapses in
+different squares do not interact. Doing this in every square gives a deformation retraction of $B$ onto a
+triangulation $T$ of the cubical two-skeleton $K_2$ of $[0,1]^n$, which restricts for every three-face $F$ to a
+deformation retraction of $B_F$ onto a triangulation $T_F$ of the boundary $\partial F\cong S^2$.
+
+\subsection*{Gluing}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+By Lemma~\ref{lem:L} it suffices to determine $L=B\cup\bigcup_F\N(F,3)$, the union over the three-faces $F$. For
+$F\ne F'$, $\N(F,3)\cap\N(F',3)=X[F\cap F']\subseteq B$, so $\N(F,3)$ meets $B\cup\bigcup_{F'\ne F}\N(F',3)$ exactly in
+$B_F$. Each $\N(F,3)$ is isomorphic to $\N(\Q_3,3)\simeq\bigvee_3S^4$ \cite[Example~3]{CT}, \cite[Theorem~5.2]{Nu},
+which is $3$-connected. Since $B_F$ has dimension $3$, its inclusion into $\N(F,3)$ is homotopic to a constant map.
+
+Fix $F$ and put $M=B\cup\bigcup_{F'\ne F}\N(F',3)$, so that $L$ is obtained from $\N(F,3)$ by attaching $M$ along the
+inclusion of the subcomplex $B_F$. Replacing the attaching map by a homotopic constant map does not change the
+homotopy type \cite[Proposition~0.18]{Ha}, and attaching along a constant map gives $\N(F,3)\vee M/B_F$. Moreover
+$M/B_F\simeq M\cup CB_F$, where $CB_F$ is the cone \cite[Proposition~0.17]{Ha}. Repeating this for each three-face in
+turn (the cones already attached meet the next $\N(F',3)$ only inside $B_{F'}$) gives
+\[
+L\;\simeq\;\Bigl(B\cup\bigcup_F CB_F\Bigr)\vee\bigvee_F\N(F,3).
+\]
+The deformation retraction of $B$ onto $T$ maps each $B_F$ into itself, so it extends over each cone $CB_F$ by
+coning, and $B\cup\bigcup_FCB_F$ deformation retracts onto $T\cup\bigcup_FCT_F$. This space is homeomorphic to the
+cubical three-skeleton $K_3$ of $[0,1]^n$, since the cone on the boundary $\partial F$ of a three-face is the three-face $F$ itself. Hence
+$X\simeq K_3\vee\bigvee_F\bigvee_3S^4$.
+
+It remains to identify $K_3$. It is the three-skeleton of a CW structure on the contractible cube, so it is
+$2$-connected. Its third homology is the group of cellular $3$-cycles, a subgroup of a free group, hence free, of rank
+$\beta_3=1-\chi(K_3)$ because $\Hred_i(K_3)=0$ for $i\ne3$. Since $K_3$ has $2^{n-j}\binom nj$ cells of dimension $j$,
+this is the stated $\beta_3$. By the Hurewicz theorem a basis of $H_3(K_3)$ is represented by maps $S^3\to K_3$, and
+the resulting map $\bigvee_{\beta_3}S^3\to K_3$ is a homology isomorphism of simply connected CW complexes, hence a
+homotopy equivalence. The cube has $2^{n-3}\binom n3$ three-faces, which gives $\beta_4$.
+\end{proof}
+
+\begin{remark}
+A computer enumeration of the faces of $\N(\Q_n,3)$ gives reduced Euler characteristics $3$, $23$, $111$ and $431$ for
+$n=3,4,5,6$ (for $n=6$ there are $626{,}000$ faces), equal to $\beta_4-\beta_3$ in each case. A second computation
+confirms case~(a) of Lemma~\ref{lem:L} for $n=4,5,6$: for every pair of disjoint nonparallel edges, the common words of
+their generating sets vary in at most three coordinates, with equality attained.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Data availability}
+No data were generated or analysed in this work. Python scripts for the computations in the proof of
+Proposition~\ref{prop:q44} and in the final remark are available at
+\url{https://github.com/yspennstate/cech-hypercube-scale-duality}.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI proving problems. Codex agents (OpenAI) produced Theorem~\ref{thm:duality},
+Proposition~\ref{prop:q44} with its computer certificate, and Theorem~\ref{thm:three}, and Claude agents (Anthropic)
+checked the proofs, the computations and the references, and wrote the manuscript. The questions are due to Adams,
+Shukla and Singh~\cite{ASS}, and the conjecture in Remark~\ref{rem:ct} to Conant and Thistlethwaite~\cite{CT}. The
+proof of Theorem~\ref{thm:duality} combines the combinatorial Alexander duality of Bj\"orner and Tancer~\cite{BT}
+with the suspension theorem for independence complexes of bipartite graphs of Nagel and Reiner~\cite{NR}, in the
+form given by Matsushita~\cite{Ma}. The
+author directed the work and is responsible for the content of the paper and for decisions concerning its
+dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{ASS} H.~Adams, S.~Shukla and A.~Singh, \emph{\v{C}ech complexes of hypercube graphs}, Homology Homotopy Appl.
+\textbf{27} (2025), no.~1, 83--105, \href{https://doi.org/10.4310/HHA.2025.v27.n1.a6}{doi:10.4310/HHA.2025.v27.n1.a6};
+\arxiv{2212.05871}. Numbered results are cited as in the arXiv version.
+\bibitem{Ba} J.~A.~Barmak, \emph{Star clusters in independence complexes of graphs}, Adv. Math. \textbf{241} (2013),
+33--57, \href{https://doi.org/10.1016/j.aim.2013.03.016}{doi:10.1016/j.aim.2013.03.016}; \arxiv{1007.0418}.
+\bibitem{Bj} A.~Bj\"orner, \emph{Topological methods}, in: Handbook of Combinatorics, Vol.~II, Elsevier, Amsterdam,
+1995, 1819--1872.
+\bibitem{BT} A.~Bj\"orner and M.~Tancer, \emph{Combinatorial Alexander duality---a short and elementary proof},
+Discrete Comput. Geom. \textbf{42} (2009), no.~4, 586--593,
+\href{https://doi.org/10.1007/s00454-008-9102-x}{doi:10.1007/s00454-008-9102-x}; \arxiv{0710.1172}.
+\bibitem{CT} J.~Conant and O.~Thistlethwaite, \emph{Boolean formulae, hypergraphs and combinatorial topology},
+Topology Appl. \textbf{157} (2010), no.~16, 2449--2461; \arxiv{0808.0739}.
+\bibitem{FC} Y.~Shmalo, \emph{Independent face classes in \v{C}ech complexes of hypercube graphs}, 2026,
+\href{https://doi.org/10.5281/zenodo.24556515}{doi:10.5281/zenodo.24556515}.
+\bibitem{Fo} R.~Forman, \emph{Morse theory for cell complexes}, Adv. Math. \textbf{134} (1998), no.~1, 90--145,
+\href{https://doi.org/10.1006/aima.1997.1650}{doi:10.1006/aima.1997.1650}.
+\bibitem{Ma} T.~Matsushita, \emph{Closed neighborhood complexes of graphs}, preprint, 2025; \arxiv{2511.12608}.
+\bibitem{Nu} N.~C.~P.~Nukala, \emph{Vietoris--Rips and \v{C}ech complexes of certain finite metric spaces}, Ph.D.
+thesis, Auburn University, 2024, \href{https://hdl.handle.net/10415/9463}{hdl:10415/9463}.
+
+\bibitem{NR} U.~Nagel and V.~Reiner, \emph{Betti numbers of monomial ideals and shifted skew shapes}, Electron. J.
+Combin. \textbf{16} (2009), no.~2, Research Paper~3, \href{https://doi.org/10.37236/69}{doi:10.37236/69};
+\arxiv{0712.2537}.
+\bibitem{Ha} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, Cambridge, 2002.
+\bibitem{Sh2} Y.~Shmalo, \emph{Collapsibility numbers and high-degree homology of \v{C}ech complexes of hypercube
+graphs}, 2026, \href{https://doi.org/10.5281/zenodo.24569831}{doi:10.5281/zenodo.24569831}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

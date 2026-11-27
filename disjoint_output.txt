@@ -1,0 +1,3 @@
+4 nonparallel disjoint pairs 288 max varying coords of intersection 3
+5 nonparallel disjoint pairs 2240 max varying coords of intersection 3
+6 nonparallel disjoint pairs 14400 max varying coords of intersection 3
